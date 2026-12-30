@@ -710,6 +710,12 @@ The skip-link allows keyboard users to bypass repetitive menus and go straight t
                 list-style-type: none;
                 transition: transform .3s ease-in-out;
 
+                color: white;
+                animation: from-white-to-black linear forwards;
+                animation-timeline: scroll(root);
+                animation-range-start: 50vh;
+                animation-range-end: 100vh;
+
                 a {
                     position: relative;
                     text-decoration: none;
@@ -717,7 +723,9 @@ The skip-link allows keyboard users to bypass repetitive menus and go straight t
                     font-family: var(--parragraf-font-family);
                     font-weight: 400;
                     font-size: clamp(0.6rem, 0.467rem + 0.444vw, 1rem);
-                    color: white;
+
+                    color: inherit;
+
                     transition: color .3s ease-in-out;
 
                     opacity: 0;
@@ -740,7 +748,6 @@ The skip-link allows keyboard users to bypass repetitive menus and go straight t
                     }
                 }
 
-                /* KEEP THE WIDTH FIXED WHEN ACTIVE, SO IT STAYS EXPANDED ALL THE TIME */
                 .active {
                     &::after {
                         content: "";
@@ -748,7 +755,6 @@ The skip-link allows keyboard users to bypass repetitive menus and go straight t
                     }
                 }
 
-                /* THIS IS NOT ACTIVE, SO WHEN HOVERED OVER IT WILL EXPAND AND CREATE THE EFFECT */
                 &:hover {
                     transform: scale(1.05);
 
