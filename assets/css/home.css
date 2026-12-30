@@ -1,0 +1,983 @@
+/*--------- HERO SECTION ----------*/
+.hero {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+
+    background-image: url(../img/Home-hero1.png);
+
+    .hero-content {
+        margin-top: 12rem;
+        text-align: center;
+
+        h1 {
+            font-family: var(--titles-font-family);
+            font-size: clamp(4.5rem, 1.833rem + 8.889vw, 12.5rem);
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .64);
+        }
+
+        h3 {
+            line-height: .7;
+            font-size: clamp(2rem, 0.667rem + 4.444vw, 6rem);
+            font-family: var(--titles-font-family);
+            color: rgba(255, 255, 255, .64);
+            text-transform: uppercase;
+
+            strong {
+                color: var(--blue-clare);
+            }
+        }
+
+        p {
+            font-family: var(--parragraf-font-family);
+            color: white;
+            line-height: 10;
+            font-size: clamp(0.8rem, 0.733rem + 0.222vw, 1rem);
+        }
+
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-flow: row wrap;
+            gap: 40px;
+
+            @media screen and (max-width: 550px) {
+                margin-top: 3rem;
+                gap: 80px;
+            }
+        }
+    }
+}
+
+/*------------- SLIDER -----------*/
+/* SLIDE ANIMATION 1 */
+.slide-1 .slider>* {
+    opacity: 0;
+    animation: rise-up .8s ease both;
+}
+
+.slide-1 .slider> :nth-child(1) {
+    animation-delay: .1s;
+}
+
+.slide-1 .slider> :nth-child(2) {
+    animation-delay: .2s;
+}
+
+.slide-1 .slider> :nth-child(3) {
+    animation-delay: .3s;
+}
+
+.slide-1 .slider> :nth-child(4) {
+    animation-delay: .4s;
+}
+
+@keyframes rise-up {
+    from {
+        opacity: 0;
+        translate: 0 1.5rem;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+
+
+/* =========================
+   HERO SLIDER
+========================= */
+
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+}
+
+/* Hide the radio buttons */
+.hero>input[type="radio"] {
+    display: none;
+}
+
+/* Content container */
+.hero-content {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    padding: 0;
+    z-index: 2;
+}
+
+/* Visible window */
+.hero-viewport {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Slide track */
+.hero-track {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transition: transform 0.7s ease-in-out;
+}
+
+/* Individual slide */
+.hero-slide {
+    position: relative;
+    width: 33.333333%;
+    height: 100%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Background images */
+.slide-1 {
+    background-image: url("../img/Home-hero1.png");
+}
+
+.slide-2 {
+    background-image: url("../img/Home-hero2.png");
+}
+
+.slide-3 {
+    background-image: url("../img/Home-hero3.png");
+}
+
+/* Slightly darken the images */
+.hero-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* Content inside each slide */
+.hero-slide .slider {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 0 10%;
+}
+
+/* =========================
+   SLIDER MOVEMENT
+========================= */
+
+#s1:checked~.hero-content .hero-track {
+    transform: translateX(0);
+}
+
+#s2:checked~.hero-content .hero-track {
+    transform: translateX(-33.333333%);
+}
+
+#s3:checked~.hero-content .hero-track {
+    transform: translateX(-66.666666%);
+}
+
+/* =========================
+   ARROWS
+========================= */
+
+.slider-arrows .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    padding: 15px;
+    transition: 0.3s;
+}
+
+.slider-arrows .arrow:hover {
+    color: var(--blue-clare);
+}
+
+.slider-arrows .prev {
+    left: 25px;
+}
+
+.slider-arrows .next {
+    right: 25px;
+}
+
+/* Show the corresponding arrows */
+.slider-arrows .arrow {
+    display: none;
+}
+
+#s1:checked~.hero-content .prev-1,
+#s1:checked~.hero-content .next-1 {
+    display: block;
+}
+
+#s2:checked~.hero-content .prev-2,
+#s2:checked~.hero-content .next-2 {
+    display: block;
+}
+
+#s3:checked~.hero-content .prev-3,
+#s3:checked~.hero-content .next-3 {
+    display: block;
+}
+
+/* =========================
+   BOTTOM NAVIGATION DOTS
+========================= */
+
+.nav-slider {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 5;
+
+    svg {
+        color: white;
+    }
+}
+
+.nav-slider label {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .2s ease-in-out;
+
+    &:hover {
+        transform: translateY(-3px);
+    }
+}
+
+.slider-icon {
+    width: 35px;
+    height: 35px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    transition: stroke 0.3s ease;
+}
+
+/* Change the color of the active SVG lines */
+#s1:checked~.hero-content .nav-slider label:nth-child(1) svg,
+#s2:checked~.hero-content .nav-slider label:nth-child(2) svg,
+#s3:checked~.hero-content .nav-slider label:nth-child(3) svg {
+    color: var(--blue-clare);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .hero-slide .slider {
+        padding: 0 8%;
+    }
+
+    .slider-arrows .prev {
+        left: 5px;
+    }
+
+    .slider-arrows .next {
+        right: 5px;
+    }
+
+    .slider-arrows .arrow {
+        font-size: 22px;
+    }
+
+}
+
+.hero {
+    position: relative;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+}
+
+.hero>.social-media-items {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+.hero>.nav {
+    z-index: 20;
+}
+
+.hero>#progress {
+    z-index: 21;
+}
+
+.hero>.hero-content {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 2;
+}
+
+.hero-viewport,
+.hero-track,
+.hero-slide {
+    height: 100%;
+}
+
+
+/*----------- STATISTICS SECTION -----------*/
+.estadistics {
+    width: 100%;
+    height: auto;
+
+
+
+
+    .estadistics-content {
+
+        width: 90%;
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+
+
+        .estadistics-item {
+            position: relative;
+            transition: background .2s ease-in-out;
+            padding-block: 2.5rem;
+            padding-inline: 4rem;
+
+            h4 {
+                font-size: clamp(1.5rem, 1rem + 1.667vw, 3rem);
+                font-family: var(--titles-font-family);
+                text-wrap: nowrap;
+
+                strong {
+                    color: var(--blue-clare);
+                }
+            }
+
+            p {
+                margin-top: -3rem;
+                font-family: var(--parragraf-font-family);
+                font-size: clamp(0.7rem, 0.6rem + 0.333vw, 1rem);
+                transition: color .2s ease-in-out;
+                color: var(--line);
+            }
+
+            svg {
+                position: absolute;
+                top: 38%;
+                right: 3%;
+                width: clamp(2.5rem, 2.333rem + 0.556vw, 3rem);
+            }
+
+            &::after {
+                content: "";
+                position: absolute;
+                left: 3%;
+                top: 50%;
+                background-color: black;
+                width: clamp(0.7rem, 0.6rem + 0.333vw, 1rem);
+                height: clamp(0.7rem, 0.6rem + 0.333vw, 1rem);
+                transition: background .2s ease-in-out, transform .2s ease-in-out;
+
+                @media screen and (max-width: 1657px) {
+                    top: clamp(5.2rem, 4.262rem + 3.127vw, 7.5rem);
+                }
+            }
+
+            &:hover {
+                background-color: rgba(0, 0, 0, .1);
+
+                &::after {
+                    background-color: var(--blue-clare);
+                    transform: rotate(45deg);
+                }
+
+                p {
+                    color: black;
+                }
+            }
+
+            @media screen and (max-width: 1151px) {
+                p {
+                    margin-top: -1.5rem;
+                }
+            }
+
+            @media screen and (max-width: 500px) {
+                margin-left: -2rem;
+            }
+        }
+
+        .estadistics-item:nth-child(1) {
+            border-bottom: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+        }
+
+        .estadistics-item:nth-child(2) {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .estadistics-item:nth-child(3) {
+            border-right: 1px solid var(--line);
+        }
+
+        @media screen and (max-width: 1657px) {
+            grid-template-columns: 1fr;
+
+            .estadistics-item:nth-child(1),
+            .estadistics-item:nth-child(2),
+            .estadistics-item:nth-child(3) {
+                border: none;
+                border-bottom: 1px solid var(--line);
+            }
+        }
+    }
+
+    .estadistics-info {
+        .info-content {
+            width: 85%;
+            margin-inline: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: row;
+            gap: 3rem;
+            font-family: var(--parragraf-font-family);
+
+            @media screen and (max-width: 1367px) {
+                flex-direction: column;
+            }
+
+            @media screen and (max-width: 800px) {
+                width: 100%;
+            }
+
+
+            .img {
+                width: clamp(25rem, -16.667rem + 138.889vw, 150rem);
+                height: 25rem;
+                background-image: url(../img/died-percent.png);
+                background-position: center;
+                background-size: cover;
+                background-repeat: no-repeat;
+
+                @media screen and (max-width: 1367px) {
+                    width: 100%;
+                }
+            }
+
+            .text {
+                .p {
+                    display: flex;
+                    justify-content: center;
+                    flex-flow: column nowrap;
+                    gap: clamp(1rem, 0.667rem + 1.111vw, 2rem);
+                    font-size: clamp(0.7rem, 0.6rem + 0.333vw, 1rem);
+                }
+
+                .percentages {
+                    margin-top: 2rem;
+                    display: flex;
+                    justify-content: flex-start;
+                    flex-flow: column nowrap;
+
+                    span {
+                        font-size: .7rem;
+                        margin-top: 1rem;
+                    }
+
+                    progress {
+                        appearance: none;
+                        width: 100%;
+                        width: 100%;
+                        height: 4px;
+                        background-color: var(--line);
+                        border-radius: 999px;
+                        border: 1px solid var(--line);
+                    }
+
+                    /* CHROME AND SAFARI STYLES */
+
+                    progress::-webkit-progress-bar {
+                        width: 100%;
+                        height: 4px;
+                        background-color: white;
+                    }
+
+                    progress::-webkit-progress-value {
+                        background-color: var(--blue-clare);
+                    }
+
+                    /* FIREFOX STYLES */
+
+                    progress::-moz-progress-bar {
+                        width: 100%;
+                        height: 4px;
+                        background-color: grey;
+                    }
+
+                    progress::-moz-progress-value {
+                        background-color: var(--blue-clare);
+                    }
+
+                    /* OPERA STYLES */
+
+                    progress::-o-progress-bar {
+                        width: 100%;
+                        height: 4px;
+                        background-color: grey;
+                    }
+
+                    progress::-o-progress-value {
+                        background-color: var(--blue-clare);
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*--------------- NEXT EVENTS SECTION ------------*/
+.next-events {
+    width: 100%;
+    height: auto;
+
+    background-color: var(--blue-dark);
+    margin-block: 6rem;
+
+    .numbering-section {
+        color: white;
+
+        .line-numbering {
+            background-color: white;
+        }
+    }
+
+    .next-events-content {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 50px;
+        padding-inline: 6rem;
+
+        .card {
+            margin-top: 4rem;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-flow: column nowrap;
+            padding: 3rem;
+            background-color: var(--back-card);
+            border: 1px solid var(--border-card);
+            font-family: var(--parragraf-font-family);
+            color: #ACACAC;
+            transition: background .2s ease-in-out, border .2s ease-in-out;
+
+            .date {
+                text-transform: uppercase;
+                letter-spacing: 20%;
+                font-size: clamp(0.6rem, 0.533rem + 0.222vw, 0.8rem);
+                display: flex;
+                justify-content: center;
+                flex-flow: column nowrap;
+                gap: 10px;
+                font-weight: 300;
+            }
+
+            .content {
+                display: flex;
+                justify-content: center;
+                flex-flow: column nowrap;
+                gap: 20px;
+                font-size: clamp(0.8rem, 0.733rem + 0.222vw, 1rem);
+
+                .title {
+                    color: white;
+                    font-size: clamp(1.7rem, 1.6rem + 0.333vw, 2rem);
+                }
+            }
+
+            .visit {
+                a {
+                    width: max-content;
+                    position: relative;
+                    text-transform: uppercase;
+                    text-decoration: none;
+                    display: flex;
+                    flex-flow: row nowrap;
+                    justify-content: flex-start;
+                    align-items: center;
+                    gap: 10px;
+                    color: white;
+                    font-size: .8rem;
+
+                    svg {
+                        transition: transform .3s ease-in-out;
+                    }
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        background-color: var(--blue-clare);
+                        width: 0%;
+                        height: 1px;
+                        bottom: 0;
+                        transition: width .3s ease-in-out;
+                    }
+
+                    &:hover {
+                        svg {
+                            transform: translateX(5px);
+                        }
+
+                        &::after {
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+
+            &:hover {
+                border-top: 4px solid var(--blue-clare);
+                background-color: black;
+
+                .date {
+                    strong {
+                        color: var(--blue-clare);
+                    }
+                }
+            }
+        }
+
+        @media screen and (max-width: 1644px) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 20px;
+        }
+
+        @media screen and (max-width: 725px) {
+            padding-inline: 0rem;
+        }
+    }
+
+}
+
+/*------------- HALL OF FAME SECTION -----------*/
+
+
+.famous {
+
+    .title-and-subtitle-section {
+        justify-content: flex-end;
+        text-align: right;
+    }
+
+    width: 100%;
+    height: auto;
+
+    .famous-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+
+        .card {
+            padding: 2rem;
+            font-family: var(--parragraf-font-family);
+            padding-right: 5rem;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            width: 100%;
+            height: max-content;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background .2s ease-in-out;
+
+            @media screen and (max-width: 850px) {
+                height: 200px;
+            }
+
+            .left {
+                display: flex;
+
+                align-items: center;
+                gap: 30px;
+
+                .img {
+                    position: relative;
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        filter: grayscale(100%);
+                        transition: filter .2s ease-in-out;
+
+
+                    }
+
+                    @media screen and (max-width:1660px) {
+                        width: 150px;
+                        height: 100px;
+
+                    }
+                }
+
+                .info {
+                    display: flex;
+                    justify-content: center;
+                    flex-flow: column nowrap;
+                    text-transform: uppercase;
+
+                    @media screen and (max-width:1660px) {
+                        width: 90%;
+                    }
+
+                    .name {
+                        font-size: clamp(1rem, 0.833rem + 0.556vw, 1.5rem);
+                    }
+
+                    .sport {
+                        font-size: clamp(0.7rem, 0.6rem + 0.333vw, 1rem);
+                        letter-spacing: 20%;
+                        color: var(--blue-clare);
+                    }
+                }
+            }
+
+            .right {
+                width: 30ch;
+                font-size: 1.3rem;
+                color: var(--line);
+
+                @media screen and (max-width:1660px) {
+                    visibility: hidden;
+                }
+            }
+
+            .svg {
+                padding: clamp(0.3rem, 0.233rem + 0.222vw, 0.5rem) .4rem;
+                border-radius: 999px;
+                border: 1px solid var(--line);
+                top: 50%;
+                transform: translateY(-50%);
+                right: 15px;
+                position: absolute;
+                transition: border .2s ease-in-out, background .2s ease-in-out;
+
+                svg {
+                    width: clamp(1rem, 0.833rem + 0.556vw, 1.5rem);
+                    transform: rotate(-45deg);
+                    transition: transform .2s ease-in-out;
+                }
+            }
+
+            &::after {
+                content: "";
+                position: absolute;
+                background-color: var(--line);
+                left: 50%;
+                transform: translateX(-50%);
+                width: 1px;
+                height: 90%;
+
+                @media screen and (max-width:1660px) {
+                    visibility: hidden;
+                }
+            }
+
+            &:hover {
+                background-color: rgba(0, 0, 0, .1);
+
+                .svg {
+                    border: 1px solid var(--blue-clare);
+                    background-color: black;
+
+                    svg {
+                        transform: rotate(0deg);
+
+                    }
+                }
+
+                .left {
+                    .img {
+                        img {
+                            filter: none;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*----------- GALLERY SECTION -------*/
+.gallery {
+    width: 100%;
+    height: auto;
+
+    .title-and-subtitle-section {
+        h1 {
+            width: 50%;
+        }
+    }
+
+    .gallery-content {
+        width: 85%;
+        height: auto;
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, .8fr) minmax(0, 1fr);
+        grid-template-rows: clamp(10rem, -1.573rem + 17.978vw, 20rem) clamp(10rem, -1.573rem + 17.978vw, 20rem);
+        gap: 10px;
+        grid-template-areas:
+            "sport swim swim enjoy"
+            "sport dive breath enjoy"
+        ;
+
+        .photo:nth-child(1) {
+            position: relative;
+            grid-area: sport;
+            background-image: url(../img/home-gallery-1.png);
+            background-position: center right;
+            background-size: cover;
+            background-repeat: no-repeat;
+            filter: grayscale(100%);
+        }
+
+        .photo:nth-child(2) {
+            position: relative;
+            grid-area: swim;
+            background-image: url(../img/home-gallery-2.png);
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            filter: grayscale(100%);
+        }
+
+        .photo:nth-child(3) {
+            position: relative;
+            grid-area: dive;
+            background-image: url(../img/home-gallery-3.png);
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            filter: grayscale(100%);
+        }
+
+        .photo:nth-child(4) {
+            position: relative;
+            grid-area: breath;
+            background-image: url(../img/home-gallery-4.png);
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            filter: grayscale(100%);
+        }
+
+        .photo:nth-child(5) {
+            position: relative;
+            grid-area: enjoy;
+            background-image: url(../img/home-gallery-5.png);
+            background-position: center right;
+            background-size: cover;
+            background-repeat: no-repeat;
+            filter: grayscale(100%);
+        }
+
+        p {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-family: var(--parragraf-font-family);
+            font-size: clamp(0.5rem, 0.367rem + 0.444vw, 0.9rem);
+            text-transform: uppercase;
+            letter-spacing: 20%;
+            color: black;
+            transition: transform .2s ease-in-out;
+        }
+
+        .photo {
+            transition: transform .2s ease-in-out, .2s ease-in-out;
+
+            &:hover {
+                filter: none;
+                transform: scale(1.01);
+
+                p {
+                    transform: scale(1.01);
+                }
+            }
+        }
+
+        @media screen and (max-width: 920px) {
+            grid-template-columns: minmax(0, .4fr) minmax(0, .4fr) minmax(0, .8fr);
+            grid-template-rows: clamp(7rem, -0.222rem + 17.778vw, 10rem) clamp(7rem, -0.222rem + 17.778vw, 10rem);
+            grid-template-areas:
+                "sport swim enjoy"
+                "dive breath enjoy"
+            ;
+
+            p {
+                visibility: hidden;
+            }
+        }
+
+        @media screen and (max-width: 700px) {
+            margin-left: 15%;
+            grid-template-columns: minmax(0, .4fr) minmax(0, .4fr);
+            grid-template-rows: 15rem 15rem 25rem;
+            grid-template-areas:
+                "sport swim"
+                "dive breath"
+                "enjoy enjoy"
+            ;
+
+            p {
+                visibility: visible;
+            }
+        }
+
+        @media screen and (max-width: 650px) {
+            margin-left: auto;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: 20rem 20rem clamp(20rem, 5.882rem + 47.059vw, 25rem) 20rem clamp(20rem, 5.882rem + 47.059vw, 25rem);
+            grid-template-areas:
+                "sport"
+                "swim"
+                "dive"
+                "breath"
+                "enjoy"
+            ;
+
+        }
+    }
+}

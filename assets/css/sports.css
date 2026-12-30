@@ -1,0 +1,651 @@
+/*-------- HERO SECTION -------*/
+.title-and-subtitle-section {
+    justify-content: space-between;
+
+    @media screen and (max-width: 1370px) {
+        flex-flow: column nowrap;
+
+        .title {
+            margin-left: -25%;
+        }
+
+    }
+
+    @media screen and (max-width: 685px) {
+        .title {
+            font-size: 2rem;
+
+            strong {
+                font-size: 3rem;
+            }
+        }
+    }
+}
+
+.mini-hero {
+    background-image: url(../img/hero-sports.png);
+}
+
+/*---------- DISCIPLINES SECTION -------*/
+.disciplines {
+    width: 100%;
+    height: auto;
+
+    .disciplines-content {
+        width: 90%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        margin-inline: auto;
+
+        .card {
+            height: auto;
+            transition: transform .2s ease-in-out;
+
+            .img {
+                width: 90%;
+                height: auto;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+
+            &:hover {
+                transform: translateY(-5px);
+            }
+        }
+
+        .text {
+            padding: 1.5rem;
+            width: 90%;
+            background-color: var(--blue-clare);
+            display: flex;
+            justify-content: center;
+            flex-flow: column nowrap;
+            gap: 15px;
+
+            .title {
+                font-family: var(--titles-font-family);
+                font-size: clamp(1.5rem, 1.167rem + 1.111vw, 2.5rem);
+            }
+
+            .desc {
+                width: 90%;
+                font-family: var(--parragraf-font-family);
+                font-size: clamp(0.6rem, 0.5rem + 0.333vw, 0.9rem);
+            }
+
+            .btn-discipline {
+                font-size: clamp(0.7rem, 0.6rem + 0.333vw, 1rem);
+                width: max-content;
+                font-family: var(--parragraf-font-family);
+                display: flex;
+                justify-content: flex-start;
+                align-items: center;
+                flex-flow: row nowrap;
+                gap: 10px;
+                text-transform: uppercase;
+                text-decoration: none;
+                color: black;
+                position: relative;
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    background-color: black;
+                    width: 10%;
+                    height: 1px;
+                    bottom: 0;
+                    transition: width .2s ease-in-out;
+                }
+
+                svg {
+                    transition: transform .2s ease-in-out;
+                    width: 10%;
+                }
+
+                &:hover {
+                    svg {
+                        transform: translateX(5px);
+                    }
+
+                    &::after {
+                        width: 100%;
+                    }
+                }
+            }
+        }
+
+        .dive {
+            color: white;
+
+            .text {
+                background-color: black;
+            }
+
+            .btn-discipline {
+                color: white;
+
+                &::after {
+                    content: "";
+                    background-color: white;
+                }
+            }
+        }
+
+        .swim {
+            color: white;
+
+            .text {
+                background-color: var(--blue-dark);
+            }
+
+            .btn-discipline {
+                color: white;
+
+                &::after {
+                    content: "";
+                    background-color: white;
+                }
+            }
+        }
+
+        @media screen and (max-width: 890px) {
+            margin-left: 15%;
+            gap: 50px;
+            grid-template-columns: minmax(0, .8fr);
+        }
+
+        @media screen and (max-width: 600px) {
+            width: 100%;
+            margin-left: 5%;
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}
+
+/*--------- SPORTS SECTION -----------*/
+.sports {
+    width: 100%;
+    height: auto;
+
+    .sport {
+        .head {
+            padding-block: 3rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-flow: column nowrap;
+            gap: 20px;
+            text-align: center;
+
+            .title {
+
+                font-family: var(--titles-font-family);
+
+                h2 {
+                    font-size: clamp(2rem, 0.667rem + 4.444vw, 6rem);
+                }
+
+                h1 {
+                    color: var(--blue-clare);
+                    font-size: clamp(3rem, 1.333rem + 5.556vw, 8rem);
+                }
+            }
+
+            .subtitle {
+                width: 50%;
+                font-family: var(--parragraf-font-family);
+                font-size: clamp(0.7rem, 0.6rem + 0.333vw, 1rem);
+            }
+
+            .contact {
+                border: 1px solid var(--blue-clare);
+                font-family: var(--parragraf-font-family);
+                background-color: var(--blue-clare);
+                text-decoration: none;
+                padding: 1rem;
+                border-radius: 999px;
+                text-transform: uppercase;
+                font-size: clamp(0.8rem, 0.65rem + 0.5vw, 1.25rem);
+                color: black;
+                transition: background .2s ease-in-out, border .2s ease-in-out;
+
+                &:hover {
+                    background-color: white;
+                    border: 1px solid black;
+                }
+            }
+        }
+
+        .surf-content {
+            padding: clamp(3rem, 2rem + 3.333vw, 6rem);
+            padding-block: 3rem;
+            display: grid;
+            grid-template-columns: minmax(0, .5fr) minmax(0, 1fr);
+            gap: .5rem;
+            align-items: center;
+
+            @media screen and (max-width: 1400px) {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .gallery {
+                width: 100%;
+                display: grid;
+                grid-template-columns: minmax(0, .5fr) minmax(0, .4fr);
+                grid-template-rows: clamp(13rem, 7.615rem + 6.154vw, 15rem) clamp(13rem, 7.615rem + 6.154vw, 15rem);
+                gap: 5px;
+
+                @media screen and (min-width: 600px) and (max-width: 1400px) {
+                    margin-left: 25%;
+                    grid-template-columns: minmax(0, .3fr) minmax(0, .2fr);
+                    grid-template-rows: clamp(6rem, -0.75rem + 18vw, 15rem) clamp(6rem, -0.75rem + 18vw, 15rem);
+                }
+
+                @media screen and (max-width: 600px) {
+                    margin-left: 5%;
+                    grid-template-rows: min-content min-content;
+                }
+
+                grid-template-areas: "left top"
+                "left bottom";
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                }
+
+                .left {
+                    grid-area: left;
+                }
+
+                .top {
+                    grid-area: top;
+                }
+
+                .bottom {
+                    grid-area: bottom;
+                }
+            }
+
+            .text {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-flow: column nowrap;
+
+                @media screen and (max-width: 700px) {
+                    margin-top: 1.5rem;
+                }
+
+                .card {
+                    padding-inline: 1rem;
+                    padding-block: 1rem;
+                    width: 90%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 2.5rem;
+                    transition: background .2s ease-in-out;
+
+                    @media screen and (max-width: 700px) {
+                        gap: 1rem;
+                        align-items: flex-start;
+                        flex-flow: column nowrap;
+                    }
+
+                    @media screen and (max-width: 500px) {
+                        width: 100%;
+                    }
+
+                    .content {
+                        .title {
+                            font-size: clamp(1rem, 0.833rem + 0.556vw, 1.5rem);
+                            font-family: var(--titles-font-family);
+
+                            strong {
+                                color: var(--blue-clare);
+                            }
+                        }
+
+                        .desc {
+                            margin-top: .7rem;
+                            font-family: var(--parragraf-font-family);
+                            color: rgba(0, 0, 0, 0.5);
+                            font-size: clamp(0.6rem, 0.383rem + 0.722vw, 1.25rem);
+                            transition: color .2s ease-in-out;
+                        }
+                    }
+
+                    a {
+                        font-family: var(--parragraf-font-family);
+                        text-decoration: none;
+                        color: var(--blue-clare);
+                        white-space: nowrap;
+                        text-transform: uppercase;
+                        font-size: clamp(0.5rem, 0.417rem + 0.278vw, 0.75rem);
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+
+                        svg {
+                            width: 1rem;
+                            transition: transform .2s ease-in-out;
+                        }
+
+                        &:hover {
+                            svg {
+                                transform: translateX(5px);
+                            }
+                        }
+                    }
+
+                    &:nth-child(1),
+                    &:nth-child(2) {
+                        border-bottom: 1px solid rgba(0, 0, 0, .2);
+                    }
+
+                    &:hover {
+                        background-color: rgba(0, 0, 0, .1);
+
+                        .desc {
+                            color: black;
+                        }
+                    }
+                }
+            }
+        }
+
+        .dive-content {
+            padding: clamp(3rem, 2rem + 3.333vw, 6rem);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 100px;
+            margin-left: 10%;
+
+            @media screen and (max-width: 1200px) {
+                margin-left: 0%;
+                flex-flow: column nowrap;
+            }
+
+            .text {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: 100%;
+
+                @media screen and (max-width: 1200px) {
+                    grid-template-columns: minmax(0, 1fr);
+                }
+
+                .info {
+                    padding: 1rem;
+                    font-family: var(--parragraf-font-family);
+
+                    .title {
+                        font-size: clamp(0.7rem, 0.517rem + 0.611vw, 1.25rem);
+                        margin-bottom: .5rem;
+                    }
+
+                    .content {
+                        font-size: clamp(0.5rem, 0.333rem + 0.556vw, 1rem);
+                    }
+
+                    &:nth-child(1) {
+                        border-top: 1px solid rgba(0, 0, 0, .2);
+                        border-bottom: 1px solid rgba(0, 0, 0, .2);
+                        border-right: 1px solid rgba(0, 0, 0, .2);
+                    }
+
+                    &:nth-child(2) {
+                        border-top: 1px solid rgba(0, 0, 0, .2);
+                        border-bottom: 1px solid rgba(0, 0, 0, .2);
+                    }
+
+                    &:nth-child(3) {
+                        border-bottom: 1px solid rgba(0, 0, 0, .2);
+                        border-right: 1px solid rgba(0, 0, 0, .2);
+                    }
+
+                    &:nth-child(4) {
+                        border-bottom: 1px solid rgba(0, 0, 0, .2);
+                    }
+
+                    @media screen and (max-width: 1200px) {
+                        &:nth-child(1) {
+                            border-top: 1px solid rgba(0, 0, 0, .2);
+                            border-right: 1px solid rgba(0, 0, 0, .2);
+                        }
+
+                        &:nth-child(2) {
+                            border-top: none;
+                            border-left: 1px solid rgba(0, 0, 0, .2);
+                            border-bottom: 1px solid rgba(0, 0, 0, .2);
+                        }
+
+                        &:nth-child(3) {
+                            border-bottom: 1px solid rgba(0, 0, 0, .2);
+                            border-right: 1px solid rgba(0, 0, 0, .2);
+                        }
+
+                        &:nth-child(4) {
+                            border-left: 1px solid rgba(0, 0, 0, .2);
+                            border-bottom: 1px solid rgba(0, 0, 0, .2);
+                        }
+                    }
+                }
+            }
+
+            .gallery {
+                width: 100%;
+                display: grid;
+                grid-template-columns: minmax(0, .3fr) minmax(0, .4fr);
+                grid-template-rows: clamp(13rem, 7.615rem + 6.154vw, 15rem) clamp(13rem, 7.615rem + 6.154vw, 15rem);
+                gap: 5px;
+                grid-template-areas: "top right"
+                    "bottom right";
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                }
+
+                .top {
+                    grid-area: top;
+                }
+
+                .bottom {
+                    grid-area: bottom;
+                }
+
+                .right {
+                    grid-area: right;
+                }
+
+                @media screen and (max-width: 1200px) {
+                    margin-left: 50%;
+                    grid-template-columns: minmax(0, .2fr) minmax(0, .3fr);
+                    grid-template-rows: clamp(6rem, 3rem + 10vw, 15rem) clamp(6rem, 3rem + 10vw, 15rem);
+                }
+
+                @media screen and (max-width: 800px) {
+                    margin-left: 30%;
+                    grid-template-columns: minmax(0, .3fr) minmax(0, .4fr);
+                    grid-template-rows: clamp(8rem, 2rem + 20vw, 12rem) clamp(8rem, 2rem + 20vw, 12rem);
+                }
+            }
+        }
+
+        .banner {
+            margin-block: 5rem;
+            width: 100%;
+            height: 60vh;
+            position: relative;
+
+            background-image: url(../img/sports-banner.png);
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+
+            @media screen and (max-width: 850px) {
+                background-position: center right 40%;
+            }
+
+            @media screen and (max-width: 600px) {
+                height: 35vh;
+            }
+
+            .text {
+                width: clamp(10rem, 0rem + 33.333vw, 40rem);
+                font-family: var(--titles-font-family);
+                position: absolute;
+                text-align: right;
+                top: 50%;
+                transform: translateY(-50%);
+                left: 20px;
+
+                p {
+                    color: white;
+                    font-size: clamp(0.8rem, 0.4rem + 1.333vw, 2rem);
+
+                    strong {
+                        color: #68A98F;
+                        font-size: clamp(3.2rem, 2.1rem + 3.667vw, 6.5rem);
+                    }
+                }
+
+                .name {
+                    font-size: .6rem;
+                }
+            }
+        }
+
+        .swim-content {
+            padding: clamp(3rem, 2rem + 3.333vw, 6rem);
+            padding-block: 3rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-flow: row nowrap;
+
+            @media screen and (max-width: 900px) {
+                flex-flow: column nowrap;
+            }
+
+            .gallery {
+                width: clamp(25rem, 16.667rem + 27.778vw, 50rem);
+                height: clamp(30rem, 28.333rem + 5.556vw, 35rem);
+
+                background-image: url(../img/sports-swim.png);
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+            }
+
+            .text {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-flow: column nowrap;
+
+                @media screen and (max-width: 700px) {
+                    margin-top: 1.5rem;
+                }
+
+                .card {
+
+                    padding-inline: 1rem;
+                    padding-left: 3rem;
+                    padding-block: 1.5rem;
+                    width: 90%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 2.5rem;
+                    transition: background .2s ease-in-out;
+                    position: relative;
+
+                    @media screen and (max-width: 700px) {
+                        gap: 1rem;
+                        align-items: flex-start;
+                    }
+
+                    @media screen and (max-width: 500px) {
+                        width: 100%;
+                    }
+
+                    .content {
+                        .title {
+                            font-size: clamp(1rem, 0.833rem + 0.556vw, 1.5rem);
+                            font-family: var(--titles-font-family);
+
+                            strong {
+                                color: var(--blue-clare);
+                            }
+                        }
+
+                        .desc {
+                            margin-top: .7rem;
+                            font-family: var(--parragraf-font-family);
+                            color: rgba(0, 0, 0, 0.5);
+                            font-size: clamp(0.6rem, 0.383rem + 0.722vw, 1.25rem);
+                            transition: color .2s ease-in-out;
+                        }
+                    }
+
+                    svg {
+                        width: 5rem;
+                    }
+
+                    &:nth-child(1),
+                    &:nth-child(2),
+                    &:nth-child(3) {
+                        border-bottom: 1px solid rgba(0, 0, 0, .2);
+                    }
+
+                    &:hover {
+                        background-color: rgba(0, 0, 0, .1);
+
+                        .desc {
+                            color: black;
+                        }
+
+                        &::after {
+                            background-color: var(--blue-clare);
+                            transform: rotate(45deg);
+                        }
+
+                        p {
+                            color: black;
+                        }
+                    }
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        left: 1%;
+                        top: 43%;
+                        background-color: black;
+                        width: clamp(0.7rem, 0.6rem + 0.333vw, 1rem);
+                        height: clamp(0.7rem, 0.6rem + 0.333vw, 1rem);
+                        transition: background .2s ease-in-out, transform .2s ease-in-out;
+
+                        @media screen and (max-width: 1657px) {}
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*-------- FOOTER SECTION --------*/
+.footer {
+    margin-top: 2rem;
+}
